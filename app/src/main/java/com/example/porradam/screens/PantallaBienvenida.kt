@@ -48,16 +48,6 @@ fun PantallaBienvenida(modifier: Modifier = Modifier) {
         modifier = Modifier.fillMaxSize()
     ) {
         Background(modifier)
-
-        val scrim = Brush.verticalGradient(
-            listOf(Color.Transparent, Color.Black.copy(alpha = 0.6f))
-        )
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(scrim)
-        )
-
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -77,7 +67,7 @@ fun PantallaBienvenida(modifier: Modifier = Modifier) {
                     Spacer(modifier = Modifier.width(10.dp))
                     Text(
                         text = "DAM",
-                        color = Color(0xFF00E676),
+                        color = Color(0xFFB1F7D5),
                         fontSize = 42.sp,
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 1.sp
@@ -88,7 +78,7 @@ fun PantallaBienvenida(modifier: Modifier = Modifier) {
 
                 Text(
                     text = "Pronostica los partidos de cada jornada y compite con tu clase.\n¿Quién acertará más?",
-                    color = Color(0xFFD0D0D0),
+                    color = (Color(0xFFE1EBE2)),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
                     letterSpacing = 0.5.sp
