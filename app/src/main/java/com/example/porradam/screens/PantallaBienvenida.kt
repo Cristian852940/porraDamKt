@@ -41,12 +41,13 @@ import com.example.porradam.R
 import com.example.porradam.ui.theme.components.Background
 
 @Composable
-fun PantallaBienvenida(modifier: Modifier = Modifier) {
+fun PantallaBienvenida(onEntrar: (String) -> Unit, modifier: Modifier = Modifier) {
     var aliasText by remember { mutableStateOf("") }
     var codigoText by remember { mutableStateOf("") }
     Box(
         modifier = Modifier.fillMaxSize()
     ) {
+
         Background(modifier)
         Column(
             modifier = Modifier
@@ -160,7 +161,7 @@ fun PantallaBienvenida(modifier: Modifier = Modifier) {
                     Spacer(modifier = Modifier.height(8.dp))
                     Button(
                         onClick = {
-                            // TODO : accion para llevar a otra pantalla
+                            onEntrar(aliasText)
                         },
                         modifier = Modifier
                             .fillMaxWidth()
@@ -196,3 +197,4 @@ fun PantallaBienvenida(modifier: Modifier = Modifier) {
         }
     }
 }
+

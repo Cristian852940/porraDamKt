@@ -52,25 +52,22 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.material.icons.filled.ArrowForward
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import com.example.porradam.navigation.PorraApp
 import com.example.porradam.screens.PantallaBienvenida
 
 class MainActivity : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
+    override fun onCreate(savedInstanceState: Bundle?){
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            PorraDamTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) {
-                    innerPadding ->
-                    PantallaBienvenida(
-                        modifier = Modifier.padding(innerPadding)
-                    )
-
-                }
+            MaterialTheme() {
+                PorraApp()
             }
+
         }
     }
 }
