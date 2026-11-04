@@ -22,7 +22,6 @@ import com.example.porradam.screens.Resultados
 import com.example.porradam.navigation.Pestanas
 import com.example.porradam.screens.Clasificacion
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PantallaPrincipal(alias: String, modifier: Modifier = Modifier){
     var pestana by rememberSaveable { mutableStateOf(Pestanas.JORNADA) }
@@ -47,9 +46,10 @@ fun PantallaPrincipal(alias: String, modifier: Modifier = Modifier){
         }
     ) { innerPadding ->
         val m = Modifier.padding(innerPadding)
+        val sinTop = Modifier.padding(bottom = innerPadding.calculateBottomPadding())
         when(pestana){
             Pestanas.JORNADA -> Jornada(modifier = Modifier.fillMaxSize())
-            Pestanas.RESULTADOS -> Resultados(m)
+            Pestanas.RESULTADOS -> Resultados(sinTop)
             Pestanas.CLASIFICACION -> Clasificacion(modifier = m)
         }
     }
