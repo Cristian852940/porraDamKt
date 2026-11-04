@@ -180,8 +180,8 @@ fun Jornada(modifier: Modifier = Modifier) {
 
                             // Partido 4
                             PartidoRow(
-                                equipo1 = "Real Betis", logo1 = R.drawable.atletico ,goles1 = p4Local, onGoles1Changed = { p4Local = it },
-                                equipo2 = "Valencia CF",logo2 = R.drawable.atletico, goles2 = p4Vis, onGoles2Changed = { p4Vis = it }
+                                equipo1 = "Elche", logo1 = R.drawable.atletico ,goles1 = p4Local, onGoles1Changed = { p4Local = it },
+                                equipo2 = "Hercules",logo2 = R.drawable.atletico, goles2 = p4Vis, onGoles2Changed = { p4Vis = it }
                             )
 
                             Spacer(modifier = Modifier.height(20.dp))

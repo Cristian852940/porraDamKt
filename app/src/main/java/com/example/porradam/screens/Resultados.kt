@@ -28,7 +28,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.porradam.R
 import com.example.porradam.ui.theme.components.Background
+import com.example.porradam.ui.theme.components.ResultadoPartidoRow
 
 @Composable
 fun Resultados(modifier: Modifier = Modifier) {
@@ -140,9 +142,97 @@ fun Resultados(modifier: Modifier = Modifier) {
                     )
 
                     Spacer(modifier = Modifier.height(14.dp))
+
+
+                    ResultadoPartidoRow(
+                        equipo1 = "Atelico Madrid",
+                        goles1 = "2",
+                        escudo1ResId = R.drawable.atletico,
+                        equipo2 = "Real Madrid",
+                        goles2 = "1",
+                        escudo2ResId = R.drawable.atletico,
+                        puntos = "+8",
+                        puntosColor = Color(0xFFC8E6C9),
+                        puntosTextColor = Color(0xFF2E7D32)
+                    )
+
+                    Spacer(modifier = Modifier.height(14.dp))
+                    HorizontalDivider(color = Color.LightGray.copy(alpha = 0.4f))
                     Spacer(modifier = Modifier.height(14.dp))
 
-                    // Aquí añadiremos después las filas de los partidos estáticas
+                    ResultadoPartidoRow(
+                        equipo1 = "Barcelona",
+                        goles1 = "6",
+                        escudo1ResId = R.drawable.atletico,
+                        equipo2 = "Villareal",
+                        goles2 = "1",
+                        escudo2ResId = R.drawable.atletico,
+                        puntos = "+8",
+                        puntosColor = Color(0xFFC8E6C9),
+                        puntosTextColor = Color(0xFF2E7D32)
+                    )
+                    Spacer(modifier = Modifier.height(14.dp))
+                    HorizontalDivider(color = Color.LightGray.copy(alpha = 0.4f))
+                    Spacer(modifier = Modifier.height(14.dp))
+                    ResultadoPartidoRow(
+                        equipo1 = "Sevilla",
+                        goles1 = "0",
+                        escudo1ResId = R.drawable.atletico,
+                        equipo2 = "Real Sociedad",
+                        goles2 = "4",
+                        escudo2ResId = R.drawable.atletico,
+                        puntos = "+8",
+                        puntosColor = Color(0xFFC8E6C9),
+                        puntosTextColor = Color(0xFF2E7D32)
+                    )
+                    Spacer(modifier = Modifier.height(14.dp))
+                    HorizontalDivider(color = Color.LightGray.copy(alpha = 0.4f))
+                    Spacer(modifier = Modifier.height(14.dp))
+                    ResultadoPartidoRow(
+                        equipo1 = "Elche",
+                        goles1 = "5",
+                        escudo1ResId = R.drawable.atletico,
+                        equipo2 = "Hercules",
+                        goles2 = "0",
+                        escudo2ResId = R.drawable.atletico,
+                        puntos = "+8",
+                        puntosColor = Color(0xFFC8E6C9),
+                        puntosTextColor = Color(0xFF2E7D32)
+                    )
+                    Column(
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        HorizontalDivider(color = Color.LightGray.copy(alpha = 0.4f))
+                        Spacer(modifier = Modifier.height(12.dp))
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "Total Jornada",
+                                fontSize = 16.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.Black
+                            )
+
+                            Surface(
+                                shape = RoundedCornerShape(12.dp),
+                                color = Color(0xFFC8E6C9),
+                                modifier = Modifier.size(width = 64.dp, height = 40.dp)
+                            ) {
+                                Box(contentAlignment = Alignment.Center) {
+                                    Text(
+                                        text = "+32",
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 16.sp,
+                                        color = Color(0xFF2E7D32)
+                                    )
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
