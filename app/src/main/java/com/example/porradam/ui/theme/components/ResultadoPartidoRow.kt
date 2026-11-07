@@ -47,7 +47,7 @@ fun ResultadoPartidoRow(
                 Image(
                     painter = painterResource(id = escudo1ResId),
                     contentDescription = equipo1,
-                    modifier = Modifier.size(50.dp)
+                    modifier = Modifier.size(45.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
 

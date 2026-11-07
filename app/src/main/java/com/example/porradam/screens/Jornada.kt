@@ -130,7 +130,6 @@ fun Jornada(modifier: Modifier = Modifier) {
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // LazyColumn para que todo el contenido ocupe el centro con scroll y se pinte bien
             Column (
                 modifier = Modifier
                     .weight(1f)
@@ -151,7 +150,7 @@ fun Jornada(modifier: Modifier = Modifier) {
                             // Partido 1
                             PartidoRow(
                                 equipo1 = "Atlético Madrid", logo1 = R.drawable.atletico, goles1 = p1Local, onGoles1Changed = { p1Local = it },
-                                equipo2 = "Real Madrid", logo2 = R.drawable.atletico, goles2 = p1Vis, onGoles2Changed = { p1Vis = it }
+                                equipo2 = "Real Madrid", logo2 = R.drawable.madid, goles2 = p1Vis, onGoles2Changed = { p1Vis = it }
                             )
 
                             Spacer(modifier = Modifier.height(14.dp))
@@ -160,8 +159,8 @@ fun Jornada(modifier: Modifier = Modifier) {
 
                             // Partido 2
                             PartidoRow(
-                                equipo1 = "FC Barcelona", logo1 = R.drawable.atletico, goles1 = p2Local, onGoles1Changed = { p2Local = it },
-                                equipo2 = "Villarreal CF", logo2 = R.drawable.atletico, goles2 = p2Vis, onGoles2Changed = { p2Vis = it }
+                                equipo1 = "FC Barcelona", logo1 = R.drawable.barcelona, goles1 = p2Local, onGoles1Changed = { p2Local = it },
+                                equipo2 = "Villarreal CF", logo2 = R.drawable.vilarreal, goles2 = p2Vis, onGoles2Changed = { p2Vis = it }
                             )
 
                             Spacer(modifier = Modifier.height(14.dp))
@@ -170,8 +169,8 @@ fun Jornada(modifier: Modifier = Modifier) {
 
                             //  Partido 3
                             PartidoRow(
-                                equipo1 = "Sevilla FC", logo1 = R.drawable.atletico, goles1 = p3Local, onGoles1Changed = { p3Local = it },
-                                equipo2 = "Real Sociedad", logo2 = R.drawable.atletico, goles2 = p3Vis, onGoles2Changed = { p3Vis = it }
+                                equipo1 = "Sevilla FC", logo1 = R.drawable.sevilla, goles1 = p3Local, onGoles1Changed = { p3Local = it },
+                                equipo2 = "Real Sociedad", logo2 = R.drawable.sociedad, goles2 = p3Vis, onGoles2Changed = { p3Vis = it }
                             )
 
                             Spacer(modifier = Modifier.height(14.dp))
@@ -180,8 +179,8 @@ fun Jornada(modifier: Modifier = Modifier) {
 
                             // Partido 4
                             PartidoRow(
-                                equipo1 = "Elche", logo1 = R.drawable.atletico ,goles1 = p4Local, onGoles1Changed = { p4Local = it },
-                                equipo2 = "Hercules",logo2 = R.drawable.atletico, goles2 = p4Vis, onGoles2Changed = { p4Vis = it }
+                                equipo1 = "Elche", logo1 = R.drawable.elche ,goles1 = p4Local, onGoles1Changed = { p4Local = it },
+                                equipo2 = "Hercules",logo2 = R.drawable.hercules, goles2 = p4Vis, onGoles2Changed = { p4Vis = it }
                             )
 
                             Spacer(modifier = Modifier.height(20.dp))

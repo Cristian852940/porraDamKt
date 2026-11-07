@@ -50,7 +50,7 @@ fun PantallaPrincipal(alias: String, modifier: Modifier = Modifier){
         when(pestana){
             Pestanas.JORNADA -> Jornada(modifier = Modifier.fillMaxSize())
             Pestanas.RESULTADOS -> Resultados(sinTop)
-            Pestanas.CLASIFICACION -> Clasificacion(modifier = m)
+            Pestanas.CLASIFICACION -> Clasificacion(modifier = sinTop)
         }
     }
 }

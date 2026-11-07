@@ -12,4 +12,5 @@ enum class Pestanas (val titulo: String, val icono: ImageVector) {
     JORNADA("Jornada", Icons.Default.DateRange),
     RESULTADOS("Resultados", Icons.Default.SportsSoccer),
     CLASIFICACION("Clasificacion", Icons.Default.Leaderboard),
+
 }
