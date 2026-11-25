@@ -1,25 +1,10 @@
 package com.example.porradam.screens
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -28,208 +13,92 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.porradam.R
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.porradam.domain.puntosDe
+import com.example.porradam.model.Partido
 import com.example.porradam.ui.theme.components.Background
+import com.example.porradam.ui.theme.components.CabeceraApp
 import com.example.porradam.ui.theme.components.ResultadoPartidoRow
+import com.example.porradam.ui.theme.components.escudoRes
+import com.example.porradam.viewmodel.PartidosViewModel
 
 @Composable
-fun Resultados(modifier: Modifier = Modifier) {
-    Box(
-        modifier = modifier.fillMaxSize()
-    ) {
-        // Fondo con desenfoque ocupando toda la pantalla
-        Background(
-            modifier = Modifier
-                .fillMaxSize()
-                .blur(16.dp)
-        )
+fun ResultadosRuta(
+    modifier: Modifier = Modifier,
+    vm: PartidosViewModel = viewModel()   // la misma instancia que usa Jornada
+) {
+    PantallaResultados(
+        partidos = vm.partidos,
+        puntosTotales = vm.puntosTotales,
+        modifier = modifier
+    )
+}
 
-        Column(
-            modifier = Modifier.fillMaxSize()
-        ) {
-            // Cabecera superior de la app
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .statusBarsPadding()
-                    .padding(horizontal = 16.dp, vertical = 16.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Menu,
-                    contentDescription = "Menú",
-                    tint = Color.White,
-                    modifier = Modifier.align(Alignment.CenterStart)
-                )
-                Text(
-                    text = "Porra DAM",
-                    color = Color.White,
-                    fontSize = 26.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.align(alignment = Alignment.Center)
-                )
+@Composable
+fun PantallaResultados(
+    partidos: List<Partido>,
+    puntosTotales: Int,
+    modifier: Modifier = Modifier
+) {
+    Box(modifier = modifier.fillMaxSize()) {
+        Background(Modifier.fillMaxSize().blur(16.dp))
 
-                Surface(
-                    shape = RoundedCornerShape(16.dp),
-                    color = Color(0xFFC8E6C9),
-                    modifier = Modifier.align(Alignment.CenterEnd)
-                ) {
-                    Text(
-                        text = "18 pts",
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
-                        fontSize = 10.sp,
-                        color = Color.Black,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            }
+        Column(Modifier.fillMaxSize()) {
+            CabeceraApp(puntos = puntosTotales)
 
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // Tarjeta blanca principal de resultados estirada hacia abajo
             Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f),
+                modifier = Modifier.fillMaxWidth().weight(1f),
                 shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
                 color = Color.White.copy(alpha = 0.95f)
             ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(16.dp)
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = "Resultados",
-                            color = Color.Black,
-                            fontSize = 22.sp,
-                            fontWeight = FontWeight.Bold
-                        )
+                Column(Modifier.fillMaxSize().padding(16.dp)) {
+                    Text("Resultados", color = Color.Black, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                    Text("Resultados oficiales y puntos obtenidos", color = Color.Gray, fontSize = 12.sp)
+                    Spacer(Modifier.height(14.dp))
 
-                        Surface(
-                            shape = RoundedCornerShape(8.dp),
-                            color = Color(0xFFF1F3F4)
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = "Jornada 1",
-                                    fontSize = 12.sp,
-                                    fontWeight = FontWeight.Medium,
-                                    color = Color.Black
-                                )
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Icon(
-                                    imageVector = Icons.Default.ArrowDropDown,
-                                    contentDescription = null,
-                                    tint = Color.Black,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                            }
+                    // LazyColumn dentro de una Column: weight(1f) para que ocupe lo que sobra
+                    LazyColumn(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(14.dp)
+                    ) {
+                        items(partidos, key = { it.id }) { p ->
+                            val pts = puntosDe(p)
+                            ResultadoPartidoRow(
+                                equipo1 = p.local.nombre,
+                                goles1 = p.resultado?.local?.toString() ?: "-",
+                                escudo1ResId = escudoRes(p.local.escudo),
+                                equipo2 = p.visitante.nombre,
+                                goles2 = p.resultado?.visitante?.toString() ?: "-",
+                                escudo2ResId = escudoRes(p.visitante.escudo),
+                                puntos = pts?.let { "+$it" } ?: "–",   // «–» si no hay puntos
+                                puntosColor = when {
+                                    pts == null -> Color(0xFFEEEEEE)
+                                    pts > 0 -> Color(0xFFC8E6C9)
+                                    else -> Color(0xFFFFCDD2)
+                                },
+                                puntosTextColor = when {
+                                    pts == null -> Color(0xFF757575)
+                                    pts > 0 -> Color(0xFF2E7D32)
+                                    else -> Color(0xFFC62828)
+                                }
+                            )
+                            HorizontalDivider(color = Color.LightGray.copy(alpha = 0.4f))
                         }
                     }
 
-                    Text(
-                        text = "Resultados oficiales y puntos obtenidos",
-                        color = Color.Gray,
-                        fontSize = 12.sp
-                    )
-
-                    Spacer(modifier = Modifier.height(14.dp))
-
-
-                    ResultadoPartidoRow(
-                        equipo1 = "Atelico Madrid",
-                        goles1 = "2",
-                        escudo1ResId = R.drawable.atletico,
-                        equipo2 = "Real Madrid",
-                        goles2 = "1",
-                        escudo2ResId = R.drawable.madid,
-                        puntos = "+8",
-                        puntosColor = Color(0xFFC8E6C9),
-                        puntosTextColor = Color(0xFF2E7D32)
-                    )
-
-                    Spacer(modifier = Modifier.height(14.dp))
-                    HorizontalDivider(color = Color.LightGray.copy(alpha = 0.4f))
-                    Spacer(modifier = Modifier.height(14.dp))
-
-                    ResultadoPartidoRow(
-                        equipo1 = "Barcelona",
-                        goles1 = "6",
-                        escudo1ResId = R.drawable.barcelona,
-                        equipo2 = "Villareal",
-                        goles2 = "1",
-                        escudo2ResId = R.drawable.vilarreal,
-                        puntos = "+8",
-                        puntosColor = Color(0xFFC8E6C9),
-                        puntosTextColor = Color(0xFF2E7D32)
-                    )
-                    Spacer(modifier = Modifier.height(14.dp))
-                    HorizontalDivider(color = Color.LightGray.copy(alpha = 0.4f))
-                    Spacer(modifier = Modifier.height(14.dp))
-                    ResultadoPartidoRow(
-                        equipo1 = "Sevilla",
-                        goles1 = "0",
-                        escudo1ResId = R.drawable.sevilla,
-                        equipo2 = "Real Sociedad",
-                        goles2 = "4",
-                        escudo2ResId = R.drawable.sociedad,
-                        puntos = "+8",
-                        puntosColor = Color(0xFFC8E6C9),
-                        puntosTextColor = Color(0xFF2E7D32)
-                    )
-                    Spacer(modifier = Modifier.height(14.dp))
-                    HorizontalDivider(color = Color.LightGray.copy(alpha = 0.4f))
-                    Spacer(modifier = Modifier.height(14.dp))
-                    ResultadoPartidoRow(
-                        equipo1 = "Elche",
-                        goles1 = "5",
-                        escudo1ResId = R.drawable.elche,
-                        equipo2 = "Hercules",
-                        goles2 = "0",
-                        escudo2ResId = R.drawable.hercules,
-                        puntos = "+8",
-                        puntosColor = Color(0xFFC8E6C9),
-                        puntosTextColor = Color(0xFF2E7D32)
-                    )
-                    Column(
-                        modifier = Modifier.fillMaxWidth()
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        HorizontalDivider(color = Color.LightGray.copy(alpha = 0.4f))
-                        Spacer(modifier = Modifier.height(12.dp))
-
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
+                        Text("Total Jornada", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.Black)
+                        Surface(
+                            shape = RoundedCornerShape(12.dp),
+                            color = Color(0xFFC8E6C9),
+                            modifier = Modifier.size(width = 64.dp, height = 40.dp)
                         ) {
-                            Text(
-                                text = "Total Jornada",
-                                fontSize = 16.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = Color.Black
-                            )
-
-                            Surface(
-                                shape = RoundedCornerShape(12.dp),
-                                color = Color(0xFFC8E6C9),
-                                modifier = Modifier.size(width = 64.dp, height = 40.dp)
-                            ) {
-                                Box(contentAlignment = Alignment.Center) {
-                                    Text(
-                                        text = "+32",
-                                        fontWeight = FontWeight.Bold,
-                                        fontSize = 16.sp,
-                                        color = Color(0xFF2E7D32)
-                                    )
-                                }
+                            Box(contentAlignment = Alignment.Center) {
+                                Text("+$puntosTotales", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color(0xFF2E7D32))
                             }
                         }
                     }

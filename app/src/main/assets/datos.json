@@ -1,0 +1,19 @@
+{
+  "partidos": [
+    { "id": 1, "jornada": 1, "local": "Atlético Madrid", "visitante": "Real Madrid", "escudoLocal": "atletico", "escudoVisitante": "madid", "golesLocal": 2, "golesVisitante": 1 },
+    { "id": 2, "jornada": 1, "local": "FC Barcelona", "visitante": "Villarreal CF", "escudoLocal": "barcelona", "escudoVisitante": "vilarreal", "golesLocal": 6, "golesVisitante": 1 },
+    { "id": 3, "jornada": 1, "local": "Sevilla FC", "visitante": "Real Sociedad", "escudoLocal": "sevilla", "escudoVisitante": "sociedad", "golesLocal": 0, "golesVisitante": 4 },
+    { "id": 4, "jornada": 1, "local": "Elche", "visitante": "Hercules", "escudoLocal": "elche", "escudoVisitante": "hercules", "golesLocal": 5, "golesVisitante": 0 }
+  ],
+  "jugadores": [
+    { "id": 1, "alias": "CRISTIAN H.", "puntos": 45, "color": "FFFFEB3B" },
+    { "id": 2, "alias": "JAVIER S.",   "puntos": 43, "color": "FF9E9E9E" },
+    { "id": 3, "alias": "JAVIER F.",   "puntos": 41, "color": "FFF44336" },
+    { "id": 4, "alias": "CARLOS V.",   "puntos": 39, "color": "FF2196F3" },
+    { "id": 5, "alias": "NICOLAS P.",  "puntos": 37, "color": "FF000000" },
+    { "id": 6, "alias": "GONZALO B.",  "puntos": 35, "color": "FF4CAF50" },
+    { "id": 7, "alias": "JUANJO G.",   "puntos": 32, "color": "FFFFFFFF" },
+    { "id": 8, "alias": "JAVI M.",     "puntos": 29, "color": "FFFFEB3B" },
+    { "id": 9, "alias": "ANAS B.",     "puntos": 26, "color": "FF000000" }
+  ]
+}
