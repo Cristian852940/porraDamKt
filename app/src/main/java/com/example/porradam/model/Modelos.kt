@@ -1,9 +1,7 @@
 package com.example.porradam.model
 
-/** Marcador() es un 0 - 0 gracias a los valores por defecto. */
 data class Marcador(val local: Int = 0, val visitante: Int = 0)
 
-/** escudo = nombre del drawable (texto), no un Int de R. */
 data class Equipo(val nombre: String, val escudo: String)
 
 data class Partido(

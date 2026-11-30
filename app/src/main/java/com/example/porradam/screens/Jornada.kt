@@ -148,7 +148,7 @@ private fun FilaEquipo(equipo: Equipo, goles: Int, onGoles: (Int) -> Unit) {
     }
 }
 
-@Preview(showBackground = true)
+
 @Composable
 private fun PantallaJornadaPreview() {
     PantallaJornada(
